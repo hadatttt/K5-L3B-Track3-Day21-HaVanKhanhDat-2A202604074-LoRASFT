@@ -4,7 +4,7 @@ Tên nhóm: cá nhân (1 người) · Lớp: L3B · Repo: K5-L3B-Track3-Day21-Ha
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Ha Van Khanh Dat (trưởng nhóm) | 2A202604074 | Làm toàn bộ | chưa |
+| 1 | Ha Van Khanh Dat (trưởng nhóm) | 2A202604074 | Làm toàn bộ | có |
 
 # Cá nhân
 
