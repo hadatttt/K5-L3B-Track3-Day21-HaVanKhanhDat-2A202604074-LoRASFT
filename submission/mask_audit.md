@@ -1,4 +1,3 @@
-<!-- auto --> (bước 1 tự sinh file này; viết phần nhận xét của bạn ở cuối rồi xoá dòng auto)
 # Mask audit · A-0002 · decision 3/4
 
 Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
@@ -41,4 +40,10 @@ Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
 
 ## Nhận xét của bạn
 
-<!-- 3–5 câu: phần nào bị loại, vì sao tool result không được tính loss, điều gì xảy ra nếu dùng mode "everything". -->
+Ở dòng mẫu này chỉ 37/1194 token (3,1%) mang loss: đúng một lời gọi `assign_vehicle` và token dừng `<|im_end|>`. System prompt, schema tool, câu của người dùng và các lượt trước chỉ là ngữ cảnh: model đọc nhưng không bị chấm.
+
+Tool result bị loại vì nó do database trả về, không phải do model viết. Nếu tính loss lên nó, ta dạy model tự đoán mã xe, trạng thái lô; lúc chạy thật model có thể bịa ra kết quả thay vì gọi tool rồi chờ.
+
+Với mode `everything`, cả 1194 token đều mang loss, nên khoảng 97% tín hiệu học rơi vào việc chép lại prompt và tool result, còn quyết định cần học thì bị loãng.
+
+Kiểm tra cuối cho thấy nếu render cả trajectory thì chỉ 1/4 lượt có prompt khớp với lúc inference, vì template Qwen3 chỉ chèn khối `<think>` rỗng ở lượt cuối. Đây là lý do phải tách mỗi quyết định thành một dòng train.
