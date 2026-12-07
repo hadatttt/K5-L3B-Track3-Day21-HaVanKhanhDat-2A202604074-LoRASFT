@@ -27,8 +27,12 @@ Kết luận: [viết: train có thắng prompt mạnh nhất không, trên cont
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| trước export (HF, cùng 30 task) | — | 0.97 (29/30) |
+| n21-f16.gguf | 1198.2 | 0.97 (29/30) |
+| n21-Q8_0.gguf | 639.4 | 0.87 (26/30) |
+| n21-Q4_K_M.gguf | 396.7 | 0.87 (26/30) |
+
+Cách chạy: 30 task dev đầu của contract tool, k = 3, live. Lượt chạy bị ngắt giữa Q4_K_M nên file này được chạy lại riêng bằng cùng hàm `evaluate.run`, rồi ghép với kết quả f16 và Q8_0 đã lưu thành `export.json`. Không chạy lại f16 và Q8_0.
 
 [viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
 
