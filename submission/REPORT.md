@@ -3,7 +3,7 @@
 Nhóm: Ha Van Khanh Dat (2A202604074) · Máy: Kaggle Tesla T4 (dùng 1 GPU) · Adapter: live, tự train
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-HaVanKhanhDat-2A202604074-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: Claude Code (soạn notebook Kaggle, sửa lỗi hết VRAM, điền số liệu từ `results/`)
+Link adapter / GGUF: https://drive.google.com/drive/folders/11LvTeLWKqiUE3K70GOHqHMDcnbz17w0S · Công cụ AI đã dùng: Claude Code (soạn notebook Kaggle, sửa lỗi hết VRAM, điền số liệu từ `results/`)
 
 ## 1 · Mask audit
 [viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
