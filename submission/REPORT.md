@@ -45,3 +45,21 @@ Chuyển sang GGUF f16 không làm mất điểm pass^k. Hai bản lượng tử
 - Dev không trùng `task_id` với train nhưng cùng được sinh từ một bộ dữ liệu synthetic. Điểm 0.93 có thể không giữ được với câu hỏi thật của người dùng.
 - Trước export chạy bằng transformers trên GPU, sau export chạy bằng llama.cpp (log cho thấy backend CPU), cách sinh mẫu và seed khác nhau. Chênh lệch ở §4 gồm cả phần này, không chỉ do lượng tử hoá.
 - Regression chỉ đo SQL, không cho biết các khả năng khác có bị ảnh hưởng không.
+
+## 6 · Bonus: micro-sweep rank × learning rate
+
+Mỗi lần đổi một thứ so với cấu hình chính (r=16, lr 2e-4). Khi đổi r thì đặt α = 2r để giữ nguyên hệ số α/r. Cùng 1040 dòng train, seed 21, cùng 60 task dev tool, prompt zero, k = 3, live. Số liệu: `results/sweep-*.json`.
+
+| cấu hình | tham số LoRA | loss cuối | pass^1 | pass^k | tokens / solved |
+|---|---|---|---|---|---|
+| r=4, lr 2e-4 | 2.523.136 | 0.0050 | 0.89 | 0.83 (50/60) | 3716 |
+| **r=16, lr 2e-4 (chính)** | 10.092.544 | 0.0049 | 0.96 | 0.93 (56/60) | 3470 |
+| r=64, lr 2e-4 | 40.370.176 | 0.0042 | 0.98 | 0.97 (58/60) | 3454 |
+| r=16, lr 5e-5 | 10.092.544 | 0.0050 | 0.95 | 0.90 (54/60) | 3550 |
+| r=16, lr 5e-4 | 10.092.544 | 0.0069 | 0.89 | 0.88 (53/60) | 3757 |
+
+- **Rank:** điểm tăng theo rank, nhưng từ 16 lên 64 chỉ thêm 2 task mà tốn gấp 4 tham số. r=4 thấp hơn cấu hình chính 6 task.
+- **Learning rate:** 2e-4 cao nhất trong ba mức, nhưng chỉ hơn 2–3 task nên chưa chắc chắn. Với lr 5e-4, 6 trong 7 task hỏng là hỏng cả 3 lượt, tức là sai có hệ thống chứ không phải lúc đúng lúc sai.
+- **Loss không xếp hạng được adapter:** r=4 và r=16 có loss cuối gần như bằng nhau (0.0050 và 0.0049) nhưng pass^k là 0.83 và 0.93.
+- Cả năm cấu hình đều hơn base few-shot (0.25), nên kết luận ở §3 không phụ thuộc vào việc chọn cấu hình.
+- Mỗi cấu hình chỉ train một seed. Chúng tôi không đổi adapter chính sang r=64, vì chọn theo chính tập dev rồi báo điểm trên tập đó sẽ làm điểm bị lạc quan.
